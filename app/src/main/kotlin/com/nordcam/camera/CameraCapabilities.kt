@@ -24,7 +24,7 @@ data class CameraCapabilities(
             val id = ids.firstOrNull { 11 in caps(it) && 2 in caps(it) } // LOGICAL_MULTI_CAMERA, MANUAL_SENSOR
                 ?: ids.firstOrNull { 2 in caps(it) } ?: ids.first()
             val c = mgr.getCameraCharacteristics(id)
-            val map = c.get(CC.SCALER_STREAMCONFIGURATION_MAP)!!
+            val map = c.get(CC.SCALER_STREAM_CONFIGURATION_MAP)!!
             val yuv = map.getOutputSizes(ImageFormat.YUV_420_888)
                 .filter { it.width.toLong() * it.height <= MAX_YUV_PIXELS }
                 .maxBy { it.width * it.height }
