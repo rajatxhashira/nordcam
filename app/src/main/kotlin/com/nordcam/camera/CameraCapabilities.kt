@@ -15,7 +15,7 @@ data class CameraCapabilities(
     val physicalIds: Set<String>, val focalLengths: List<Float>,
 ) {
     companion object {
-        private const val MAX_YUV_PIXELS = 12_600_000
+        private const val MAX_YUV_PIXELS = 8_400_000
 
         fun query(mgr: CameraManager): CameraCapabilities {
             val ids = mgr.cameraIdList.filter { mgr.getCameraCharacteristics(it).get(CC.LENS_FACING) == CC.LENS_FACING_BACK }
@@ -29,7 +29,7 @@ data class CameraCapabilities(
                 .filter { it.width.toLong() * it.height <= MAX_YUV_PIXELS }
                 .maxBy { it.width * it.height }
             val preview = map.getOutputSizes(SurfaceTexture::class.java)
-                .filter { it.width <= 1920 && it.width * yuv.height == it.height * yuv.width }
+                .filter { it.width <= 1440 && it.width * yuv.height == it.height * yuv.width }
                 .maxByOrNull { it.width * it.height } ?: Size(1280, 960)
             val exp = c.get(CC.SENSOR_INFO_EXPOSURE_TIME_RANGE)!!
             val iso = c.get(CC.SENSOR_INFO_SENSITIVITY_RANGE)!!
